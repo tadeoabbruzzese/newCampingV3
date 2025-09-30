@@ -121,6 +121,284 @@ const resources = {
       gotIt: "Capito",
       guestReview: "Recensione degli ospiti",
       guestInfo: "Scopri cosa dicono i nostri ospiti del loro soggiorno al Campeggio Fossa Lupara. Apprezziamo il tuo feedback e ci impegniamo costantemente per migliorare i nostri servizi.",
+
+      // Local Attraction
+      attractionsDescription: "Scopri le incredibili attrazioni e attività vicino al Fossa Lupara Campsite. Da meraviglie naturali a siti culturali, c'è qualcosa per tutti da esplorare.",
+      featuresLabel: "Caratteristiche:",
+      hoursLabel: "Orari:",
+      admissionLabel: "Ingresso:",
+      getDirections: "Indicazioni",
+      attractionsMap: "Mappa delle Attrazioni",
+      attractionsMapDescription: "Scarica la nostra mappa completa delle attrazioni o visita la reception per consigli personalizzati.",
+      downloadMap: "Scarica Mappa (PDF)",
+      requestItinerary: "Richiedi Itinerario Personalizzato",
+      // Categorías (para colores y etiquetas)
+      categories: {
+        naturalWonder: "Meraviglia Naturale",
+        culturalSite: "Sito Culturale",
+        scenicViewpoint: "Punto Panoramico",
+        recreation: "Ricreazione",
+        naturalArea: "Area Naturale",
+        waterRecreation: "Ricreazione Acquatica"
+      },
+       // Atracciones (puedes agregar más o usar claves dinámicas)
+      attractions: {
+        1: {
+          name: "Cascate di Cristallo",
+          category: "Meraviglia Naturale",
+          distance: "3,2 miglia",
+          duration: "30 min in auto",
+          rating: 4.8,
+          description: "Una cascata mozzafiato di 80 piedi che si getta in una piscina cristallina. Perfetta per fotografia e apprezzamento della natura.",
+          features: ["Nuoto consentito", "Area picnic", "Spot fotografici", "Sentiero ad accesso facile"],
+          hours: "Dall'alba al tramonto",
+          admission: "Gratuito"
+        },
+        2: {
+          name: "Villaggio Storico Pine Ridge",
+          category: "Sito Culturale",
+          distance: "8,5 miglia",
+          duration: "15 min in auto",
+          rating: 4.6,
+          description: "Fai un salto indietro nel tempo in questo villaggio di boscaioli degli anni 1800 conservato con edifici autentici, dimostrazioni e visite guidate.",
+          features: ["Visite guidate", "Negozio di souvenir", "Mostre storiche", "Dimostrazioni di fabbro"],
+          hours: "9:00 - 17:00",
+          admission: "$12 adulti, $8 bambini"
+        },
+        3: {
+          name: "Osservatorio Sunset Point",
+          category: "Punto Panoramico",
+          distance: "5,7 miglia",
+          duration: "12 min in auto",
+          rating: 4.9,
+          description: "Il punto più alto accessibile della regione con viste panoramiche e ottime opportunità di osservazione delle stelle.",
+          features: ["Vista a 360°", "Accesso al telescopio", "Osservazione del tramonto", "Eventi di astronomia"],
+          hours: "24/7 (Telescopio: 20:00 - 23:00)",
+          admission: "Gratuito (Telescopio: $5)"
+        },
+        4: {
+          name: "Centro Sport Avventura",
+          category: "Ricreazione",
+          distance: "12,3 miglia",
+          duration: "20 min in auto",
+          rating: 4.7,
+          description: "Centro avventura completo che offre zip-line, arrampicata su roccia, noleggio kayak e attività guidate all'aperto.",
+          features: ["Tour zip-line", "Arrampicata su roccia", "Noleggio kayak", "Avventure guidate"],
+          hours: "8:00 - 18:00",
+          admission: "Variabile in base all'attività"
+        },
+        5: {
+          name: "Prati di Fiori Selvatici",
+          category: "Area Naturale",
+          distance: "4,1 miglia",
+          duration: "8 min in auto",
+          rating: 4.5,
+          description: "Prati ampi pieni di fiori selvatici stagionali, perfetti per passeggiate nella natura e fotografia botanica.",
+          features: ["Fioriture stagionali", "Sentieri naturalistici", "Bird watching", "Workshop fotografici"],
+          hours: "Dall'alba al tramonto",
+          admission: "Gratuito"
+        },
+        6: {
+          name: "Marina Lago Montano",
+          category: "Ricreazione Acquatica",
+          distance: "6,8 miglia",
+          duration: "15 min in auto",
+          rating: 4.4,
+          description: "Marina completa che offre noleggio barche, guide di pesca e ristorazione sul lago con viste mozzafiato sulle montagne.",
+          features: ["Noleggio barche", "Guide di pesca", "Ristorante sul lago", "Area nuoto"],
+          hours: "6:00 - 20:00",
+          admission: "Gratuito (noleggi extra)"
+        }
+      },
+
+
+      // eventos de turista
+
+      touristEventsTitle: "Eventi e Festival Turistici",
+      touristEventsDescription: "Unisciti a noi per eventi e festival emozionanti durante tutto l'anno. Da celebrazioni della natura a festival culturali, c'è sempre qualcosa vicino al Campeggio Fossa Lupara.",
+      eventHighlightsLabel: "Punti Salienti dell'Evento:",
+      registerNow: "Registrati Ora",
+      moreDetails: "Maggiori Dettagli",
+      eventCalendarTitle: "Calendario Eventi",
+      interactiveCalendarComingSoon: "Calendario interattivo in arrivo",
+      stayUpdatedEvents: "Rimani aggiornato su tutti gli eventi e festival in arrivo. Iscriviti alla nostra newsletter per le notifiche sugli eventi.",
+      subscribeNewsletter: "Iscriviti alla Newsletter",
+      downloadEventCalendar: "Scarica il Calendario Eventi",
+      categoriess: {
+        natureFestival: "Festival della Natura",
+        musicFestival: "Festival Musicale",
+        astronomyEvent: "Evento di Astronomia",
+        culturalEvent: "Evento Culturale",
+        sportsEvent: "Evento Sportivo",
+        seasonalFestival: "Festival Stagionale"
+      },
+
+      events: {
+        1: {
+          name: "Festival Annuale dei Fiori Selvatici",
+          date: "15-17 Maggio 2025",
+          time: "9:00 - 18:00",
+          location: "Prati di Fiori Selvatici",
+          category: "Festival della Natura",
+          description: "Celebra la stagione della fioritura con passeggiate guidate, workshop botanici, concorsi fotografici e mercati di artigiani locali.",
+          price: "Ingresso gratuito",
+          capacity: "Illimitato",
+          highlights: ["Passeggiate naturalistiche guidate", "Workshop fotografici", "Mercato di artigiani locali", "Attività per bambini"]
+        },
+        2: {
+          name: "Festival di Musica e Arti di Montagna",
+          date: "20-22 Giugno 2025",
+          time: "14:00 - 23:00",
+          location: "Anfiteatro Pine Ridge",
+          category: "Festival Musicale",
+          description: "Tre giorni di musica dal vivo con artisti locali e regionali, venditori di artigianato, food truck e intrattenimento per famiglie.",
+          price: "$25/giorno, $60/pass weekend",
+          capacity: "2.000 partecipanti",
+          highlights: ["Performance musicali dal vivo", "Venditori di artigianato", "Food truck", "Zona bambini"]
+        },
+        3: {
+          name: "Notte di Osservazione delle Stelle",
+          date: "Ogni Sabato",
+          time: "20:00 - 24:00",
+          location: "Osservatorio Sunset Point",
+          category: "Evento di Astronomia",
+          description: "Sessioni settimanali di osservazione delle stelle con telescopi professionali, conferenze di astronomia e guide all'identificazione delle costellazioni.",
+          price: "$10/persona, $25/famiglia",
+          capacity: "50 persone per sessione",
+          highlights: ["Telescopi professionali", "Conferenze di astronomia", "Guide alle costellazioni", "Servizio cioccolata calda"]
+        },
+        4: {
+          name: "Giorni del Patrimonio",
+          date: "4-6 Luglio 2025",
+          time: "10:00 - 20:00",
+          location: "Villaggio Storico Pine Ridge",
+          category: "Evento Culturale",
+          description: "Vivi la storia locale con dimostrazioni d'epoca, artigianato tradizionale, rievocazioni storiche e cucina autentica.",
+          price: "$15/adulto, $8/bambino",
+          capacity: "500 partecipanti al giorno",
+          highlights: ["Rievocazioni storiche", "Artigianato tradizionale", "Dimostrazioni d'epoca", "Cucina autentica"]
+        },
+        5: {
+          name: "Sfida Gara d'Avventura",
+          date: "10 Agosto 2025",
+          time: "7:00 - 16:00",
+          location: "Vari sentieri",
+          category: "Evento Sportivo",
+          description: "Gara multi-sport con escursioni, kayak e orienteering per squadre e individui.",
+          price: "$45/individuale, $120/squadra",
+          capacity: "200 partecipanti",
+          highlights: ["Sfide multi-sport", "Competizioni a squadre", "Categorie individuali", "Cerimonia di premiazione"]
+        },
+         6: {
+          name: "Festival della Luna del Raccolto",
+          date: "21-22 Settembre 2025",
+          time: "17:00 - 23:00",
+          location: "Area Principale Fossa Lupara",
+          category: "Festival Stagionale",
+          description: "Celebra la stagione autunnale con attività a tema raccolto, intaglio di zucche, giri in carrozza e cibi tradizionali.",
+          price: "$12/persona",
+          capacity: "800 partecipanti",
+          highlights: ["Intaglio di zucche", "Giri in carrozza", "Cibi autunnali", "Intrattenimento dal vivo"]
+        }
+      },
+
+      // ParkingInfoPage
+      backToHome: "Torna alla Home",
+      valetParkingServices: "Servizi di Valet Parking",
+      valetDescription: "Goditi un parcheggio senza stress con il nostro servizio valet premium. Lascia che ci prendiamo cura del tuo veicolo mentre ti godi il soggiorno al Fossa Lupara Campsite.",
+      standardValetService: "Servizio Valet Standard",
+      overnightValet: "Valet Notturno (24+ ore)",
+      weeklyRate: "Tariffa Settimanale (7+ giorni)",
+      carWashAddon: "Servizio Lavaggio Auto Aggiuntivo",
+      serviceHours: "Orari di Servizio",
+      saturdaySunday: "Sabato - Domenica",
+      emergencyRetrieval: "Recupero d'Emergenza",
+      emergencyNote: "Nota: Il recupero d'emergenza dopo l'orario comporta una tariffa di $20",
+      whatsIncluded: "Cosa è Incluso",
+      secureStorage: "Deposito Sicuro",
+      secureStorageDesc: "Il tuo veicolo è custodito nella nostra area parcheggio monitorata e sicura",
+      primeLocation: "Posizione Strategica",
+      primeLocationDesc: "Ritiro e consegna comodi all'ingresso principale",
+      professionalService: "Servizio Professionale",
+      professionalServiceDesc: "Addetti valet formati e assicurati si occupano del tuo veicolo",
+      howItWorks: "Come Funziona",
+      arrival: "Arrivo",
+      arrivalDesc: "Arriva alla nostra stazione valet all'ingresso principale e consegna le chiavi",
+      enjoyYourStay: "Goditi il Tuo Soggiorno",
+      enjoyYourStayDesc: "Rilassati e goditi la tua esperienza di campeggio mentre ci occupiamo del tuo veicolo",
+      departure: "Partenza",
+      departureDesc: "Richiedi il tuo veicolo e lo avremo pronto per te nell'area di ritiro",
+      termsAndConditions: "Termini e Condizioni",
+      term1: "Il servizio valet deve essere richiesto almeno 2 ore prima per garantire la disponibilità",
+      term2: "Fossa Lupara Campsite non è responsabile per oggetti lasciati nei veicoli",
+      term3: "I veicoli devono essere in condizioni di funzionamento e legalmente registrati",
+      term4: "Dimensione massima del veicolo: veicoli passeggeri standard e piccoli camper (sotto i 25 piedi)",
+      term5: "Il pagamento è dovuto al momento del servizio",
+      term6: "La cancellazione deve essere effettuata almeno 4 ore prima per evitare addebiti",
+      bookValetService: "Prenota il Servizio Valet",
+
+      // hiking trail
+      hikingDescription: "Esplora la bellezza naturale intorno al Fossa Lupara Campsite attraverso la nostra rete di sentieri ben mantenuti. Da passeggiate facili per famiglie a impegnative scalate in vetta, c'è qualcosa per ogni avventuriero.",
+      trailSafetyGuidelines: "Sicurezza e Linee Guida per i Sentieri",
+      trailSafetyList1: [
+        "Informa sempre qualcuno dei tuoi piani di escursione",
+        "Porta con te molta acqua e snack",
+        "Indossa calzature da trekking appropriate",
+        "Controlla le condizioni meteo prima di partire"
+      ],
+      trailSafetyList2: [
+        "Rimani sui sentieri segnalati",
+        "Rispetta la fauna selvatica - osserva da lontano",
+        "Porta via tutta la spazzatura",
+        "Contatto d'emergenza: (555) 123-4567"
+      ],
+      difficultyEasy: "Facile",
+      difficultyModerate: "Moderato",
+      difficultyDifficult: "Difficile",
+      photoOpportunities: "Opportunità fotografiche",
+      trailHighlights: "Punti Salienti del Sentiero:",
+      trailMapInfo: "Mappa e Informazioni sul Sentiero",
+      trailMapDescription: "Scarica la nostra mappa dettagliata del sentiero o ritira una copia cartacea al centro visitatori.",
+      downloadTrailMap: "Scarica Mappa Sentieri (PDF)",
+      trails: {
+        1: {
+          name: "Sentiero Sunset Ridge",
+          difficulty: "Facile",
+          distance: "2,3 miglia",
+          duration: "1-2 ore",
+          elevation: "200 ft",
+          description: "Un sentiero dolce perfetto per famiglie, con viste mozzafiato del tramonto dalla cresta.",
+          highlights: ["Punti panoramici", "Avvistamento fauna", "Spot fotografici"]
+        },
+        2: {
+          name: "Sentiero Forest Loop",
+          difficulty: "Moderato",
+          distance: "4,7 miglia",
+          duration: "2-3 ore",
+          elevation: "450 ft",
+          description: "Attraversa una fitta foresta con opportunità di vedere fauna locale e piante native.",
+          highlights: ["Foresta vetusta", "Attraversamenti di ruscelli", "Bird watching"]
+        },
+        3: {
+          name: "Sfida alla Vetta",
+          difficulty: "Difficile",
+          distance: "6,8 miglia",
+          duration: "4-5 ore",
+          elevation: "1.200 ft",
+          description: "Una scalata impegnativa alla vetta più alta della zona con viste panoramiche.",
+          highlights: ["Vetta montana", "Vista a 360°", "Formazioni rocciose"]
+        },
+        4: {
+          name: "Sentiero Lago",
+          difficulty: "Facile",
+          distance: "1,8 miglia",
+          duration: "45 min - 1 ora",
+          elevation: "50 ft",
+          description: "Una passeggiata tranquilla lungo la riva del lago, perfetta per passeggiate mattutine o serali.",
+          highlights: ["Vista lago", "Punti pesca", "Aree picnic"]
+        }
+      }
+
     }
   },
   en: {

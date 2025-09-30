@@ -96,14 +96,14 @@ const ContactSection: React.FC = () => {
         const selectedPricingDetails = pricingOptions.find(opt => opt.id === selectedPricing);
         if (selectedPricingDetails) {
           finalMessage += `\n\n${t('bookingDetails')}:
-- ${t('accommodationOption')}: ${selectedPricingDetails.name}
-- ${t('arrivalDate')}: ${formData.arrivalDate}
-- ${t('departureDate')}: ${formData.departureDate}
-- ${t('adults')}: ${formData.adults}
-- ${t('childrenUnder3')}: ${formData.childrenUnder3}
-- ${t('childrenUnder12')}: ${formData.childrenUnder12}
-- ${t('pets')}: ${formData.pets}
-- ${t('estimatedPrice')}: $${priceEstimate.total.toFixed(2)} (${priceEstimate.nights} ${t('nights')} at $${priceEstimate.perNight.toFixed(2)}/${t('perNight')})`;
+          - ${t('accommodationOption')}: ${selectedPricingDetails.name}
+          - ${t('arrivalDate')}: ${formData.arrivalDate}
+          - ${t('departureDate')}: ${formData.departureDate}
+          - ${t('adults')}: ${formData.adults}
+          - ${t('childrenUnder3')}: ${formData.childrenUnder3}
+          - ${t('childrenUnder12')}: ${formData.childrenUnder12}
+          - ${t('pets')}: ${formData.pets}
+          - ${t('estimatedPrice')}: $${priceEstimate.total.toFixed(2)} (${priceEstimate.nights} ${t('nights')} at $${priceEstimate.perNight.toFixed(2)}/${t('perNight')})`;
         }
       }
     // 📨 Enviar el mail con EmailJS:
@@ -500,12 +500,17 @@ const ContactSection: React.FC = () => {
             </div>
             
             {/* Map or Image */}
-            <div className="rounded-lg overflow-hidden shadow-md h-64">
-              <img 
+            <div className="rounded-lg overflow-hidden shadow-md h-64">7
+              <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d5713.515907823023!2d9.423065!3d44.273799!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12d496f7ee3177d1%3A0xd0efbffac3ba4545!2sCamping%20Fossa%20Lupara!5e0!3m2!1sen!2sus!4v1759243803052!5m2!1sen!2sus" width="600"
+              height="250"
+              style={{border:0}}
+              allowfullscreen={true}
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              {/* <img 
                 src="https://images.pexels.com/photos/4275885/pexels-photo-4275885.jpeg" 
                 alt="Fossa Lupara Campsite Location" 
                 className="w-full h-full object-cover"
-              />
+              /> */}
             </div>
           </motion.div>
         </div>

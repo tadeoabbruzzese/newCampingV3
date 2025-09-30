@@ -26,7 +26,7 @@ const Footer: React.FC = () => {
             <div className="space-y-3">
               <div className="flex items-start">
                 <MapPin size={20} className="mr-3 flex-shrink-0 mt-1" />
-                <p>123 Forest Trail, Wilderness County, WC 54321</p>
+                <p>31 Camping Fossa Lupara,  Sestri Levante 16039</p>
               </div>
               <div className="flex items-center">
                 <Phone size={20} className="mr-3 flex-shrink-0" />
@@ -104,15 +104,13 @@ const Footer: React.FC = () => {
               {t('followUs')}
             </h4>
             <div className="flex space-x-4 mb-6">
-              <a href="#" className="hover:text-accent-300 transition-colors">
+              <a href="https://www.facebook.com/groups/121984774778/" className="hover:text-accent-300 transition-colors">
                 <Facebook size={24} />
               </a>
-              <a href="#" className="hover:text-accent-300 transition-colors">
+              <a href="https://www.instagram.com/campingfossa/" className="hover:text-accent-300 transition-colors">
                 <Instagram size={24} />
               </a>
-              <a href="#" className="hover:text-accent-300 transition-colors">
-                <Twitter size={24} />
-              </a>
+              
             </div>
             
             <h4 className="text-lg font-heading font-semibold mb-4">
