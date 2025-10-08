@@ -94,7 +94,7 @@ const AboutUsSection: React.FC = () => {
           >
             <div className="rounded-lg overflow-hidden shadow-lg">
               <img 
-                src="https://images.pexels.com/photos/2422265/pexels-photo-2422265.jpeg" 
+                src="https://res.cloudinary.com/dunme9imh/image/upload/v1759964354/DSC_0015_doxo9g.jpg" 
                 alt="Forest Haven Campsite"
                 className="w-full h-64 object-cover"
               />
