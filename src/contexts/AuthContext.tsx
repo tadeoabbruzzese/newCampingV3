@@ -85,9 +85,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   // ← NUEVO: Helper para requests protegidas (envía cookies, no headers)
-  const protectedRequest = async <T>(url: string, options: RequestInit = {}): Promise<T> => {
-    const config: RequestInit = {
-      ...options,
+  const protectedRequest = async function <T>(url: string, options: RequestInit = {}): Promise<T> {
+  const config: RequestInit = {
+    ...options,
       credentials: 'include',  // ← Clave: Envía cookies para auth
     };
 
