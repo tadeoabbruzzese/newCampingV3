@@ -11,6 +11,7 @@ const resources = {
       reviews: "Recensioni",
       activities: "Attività",
       contact: "Contatti",
+      showMore: "Mostra Di Più",
       
       // Hero Section
       heroTitle: "Vivi la Bellezza della Natura a Camping Fossa Lupara",
@@ -449,6 +450,7 @@ const resources = {
       reviews: "Reviews",
       activities: "Activities",
       contact: "Contact",
+      showMore: "Show More",
       
       // Hero Section
       heroTitle: "Experience Nature's Beauty at Camping Fossa Lupara",
@@ -569,6 +571,7 @@ const resources = {
       reviews: "Avis",
       activities: "Activités",
       contact: "Contact",
+      showMore: "Afficher Plus",
       
       // Hero Section
       heroTitle: "Découvrez la Beauté de la Nature à Camping Fossa Lupara",
@@ -689,6 +692,7 @@ const resources = {
       reviews: "Bewertungen",
       activities: "Aktivitäten",
       contact: "Kontakt",
+      showMore: "Mehr Anzeigen",
       
       // Hero Section
       heroTitle: "Erleben Sie die Schönheit der Natur im Camping Fossa Lupara",
