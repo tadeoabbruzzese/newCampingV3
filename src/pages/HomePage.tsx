@@ -6,6 +6,7 @@ import PricingSection from '../components/home/PricingSection';
 import GallerySection from '../components/home/GallerySection';
 import ReviewsSection from '../components/home/ReviewsSection';
 import ContactSection from '../components/home/ContactSection';
+import AboutUsSection from '../components/home/AboutUs';
 
 const HomePage: React.FC = () => {
   return (
@@ -13,6 +14,7 @@ const HomePage: React.FC = () => {
       <Navbar />
       <main>
         <HeroSection />
+        <AboutUsSection />
         <PricingSection />
         <GallerySection />
         <ReviewsSection />

@@ -99,46 +99,109 @@ const initialPricing: PricingOption[] = [
 const initialGalleryImages: GalleryImage[] = [
   {
     id: '1',
-    url: 'https://images.pexels.com/photos/2422265/pexels-photo-2422265.jpeg',
+    url: 'https://res.cloudinary.com/dunme9imh/image/upload/v1759964395/DSC_5390_ityyly.jpg',
     title: 'Lakeside View',
     description: 'Beautiful sunrise view from our premium campsites',
     featured: true
   },
   {
     id: '2',
-    url: 'https://images.pexels.com/photos/2582818/pexels-photo-2582818.jpeg',
+    url: 'https://res.cloudinary.com/dunme9imh/image/upload/v1759964347/Baia_del_Silenzio_4_hosycs.jpg',
     title: 'Cozy Cabin',
     description: 'Interior of our rustic cabins with all amenities',
     featured: false
   },
   {
     id: '3',
-    url: 'https://images.pexels.com/photos/6271625/pexels-photo-6271625.jpeg',
+    url: 'https://res.cloudinary.com/dunme9imh/image/upload/v1759964344/8_Manara_kyojxv.jpg',
     title: 'Campfire Nights',
     description: 'Enjoy evenings around the campfire with friends and family',
     featured: true
   },
   {
     id: '4',
-    url: 'https://images.pexels.com/photos/6271619/pexels-photo-6271619.jpeg',
+    url: 'https://res.cloudinary.com/dunme9imh/image/upload/v1759964331/20-09-2012_matrimonio_elena_e_paolo_217_copia_h8znva.jpg',
     title: 'Forest Trails',
     description: 'Explore our extensive network of hiking trails',
     featured: false
   },
   {
     id: '5',
-    url: 'https://images.pexels.com/photos/27865/pexels-photo-27865.jpg',
+    url: 'https://res.cloudinary.com/dunme9imh/image/upload/v1759964335/20-09-2012_143_copia_gmkr4s.jpg',
     title: 'Wildlife Encounters',
     description: 'The campsite is home to diverse wildlife',
     featured: false
   },
   {
     id: '6',
-    url: 'https://images.pexels.com/photos/2258536/pexels-photo-2258536.jpeg',
+    url: 'https://res.cloudinary.com/dunme9imh/image/upload/v1759964331/10_Manara_oasuzo.jpg',
     title: 'Stargazing Deck',
     description: 'Perfect spot for nighttime astronomy',
     featured: true
-  }
+  },
+  {
+    id: '7',
+    url: 'https://res.cloudinary.com/dunme9imh/image/upload/v1759964348/319_nvulju.jpg',
+    title: 'Stargazing Deck',
+    description: 'Perfect spot for nighttime astronomy',
+    featured: true
+  },
+  {
+    id: '8',
+    url: 'https://res.cloudinary.com/dunme9imh/image/upload/v1759964333/15_Baffe_k76hl1.jpg',
+    title: 'Stargazing Deck',
+    description: 'Perfect spot for nighttime astronomy',
+    featured: true
+  },
+  {
+    id: '9',
+    url: 'https://res.cloudinary.com/dunme9imh/image/upload/v1759964338/3_sent_per_il_Tregin_2_conlln.jpg',
+    title: 'Stargazing Deck',
+    description: 'Perfect spot for nighttime astronomy',
+    featured: true
+  },
+  {
+    id: '10',
+    url: 'https://res.cloudinary.com/dunme9imh/image/upload/v1759964345/Baia_del_Silenzio_3_imocf1.jpg',
+    title: 'Stargazing Deck',
+    description: 'Perfect spot for nighttime astronomy',
+    featured: true
+  },
+  {
+    id: '11',
+    url: 'https://res.cloudinary.com/dunme9imh/image/upload/v1759964346/6_Baffe_euatny.jpg',
+    title: 'Stargazing Deck',
+    description: 'Perfect spot for nighttime astronomy',
+    featured: true
+  },
+  {
+    id: '12',
+    url: 'https://res.cloudinary.com/dunme9imh/image/upload/v1759964348/banner_ca1ved.jpg',
+    title: 'Stargazing Deck',
+    description: 'Perfect spot for nighttime astronomy',
+    featured: true
+  },
+  {
+    id: '13',
+    url: 'https://res.cloudinary.com/dunme9imh/image/upload/v1759964348/Baia_di_sera_gallery_49b675587f878_DSC1135d_tg3ths.jpg',
+    title: 'Stargazing Deck',
+    description: 'Perfect spot for nighttime astronomy',
+    featured: true
+  },
+  {
+    id: '14',
+    url: 'https://res.cloudinary.com/dunme9imh/image/upload/v1759964348/Baia_delle_Favole_fjq4ui.jpg',
+    title: 'Stargazing Deck',
+    description: 'Perfect spot for nighttime astronomy',
+    featured: true
+  },
+  {
+    id: '15',
+    url: 'https://res.cloudinary.com/dunme9imh/image/upload/v1759964393/DSC_0023_io80uk.jpg',
+    title: 'Stargazing Deck',
+    description: 'Perfect spot for nighttime astronomy',
+    featured: true
+  },
 ];
 
 // Helper to initialize data in localStorage if it doesn't exist
@@ -225,8 +288,19 @@ export const updatePricing = (id: string, updates: Partial<PricingOption>): Pric
 };
 
 // Gallery
+// export const getGalleryImages = (featuredOnly = false): GalleryImage[] => {
+//   initializeData();
+//   const images = JSON.parse(localStorage.getItem('campsite-gallery') || '[]');
+//   return featuredOnly ? images.filter((img: GalleryImage) => img.featured) : images;
+// };
 export const getGalleryImages = (featuredOnly = false): GalleryImage[] => {
   initializeData();
+  // 🔧 ignorar localStorage en desarrollo
+  if (import.meta.env.DEV) {
+    const images = initialGalleryImages; // tu array estático
+    return featuredOnly ? images.filter(img => img.featured) : images;
+  }
+
   const images = JSON.parse(localStorage.getItem('campsite-gallery') || '[]');
   return featuredOnly ? images.filter((img: GalleryImage) => img.featured) : images;
 };

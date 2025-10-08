@@ -470,7 +470,7 @@ const ContactSection: React.FC = () => {
                       href="tel:+15551234567" 
                       className="text-white/80 hover:text-white transition-colors"
                     >
-                      (555) 123-4567
+                      +39 0185/1873287
                     </a>
                   </div>
                 </div>

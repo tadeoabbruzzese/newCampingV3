@@ -1,8 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { getGalleryImages, GalleryImage } from '../../utils/dataService';
 import { useTranslation } from 'react-i18next';
+// Removida: import Masonry from 'react-masonry-css';
+import { Gallery } from '../ui/Gallery'; // Ajusta la ruta al archivo Gallery.tsx (o intégralo directamente)
 
 const GallerySection: React.FC = () => {
   const { t } = useTranslation();
@@ -11,21 +13,26 @@ const GallerySection: React.FC = () => {
   const [loadingImages, setLoadingImages] = useState(true);
 
   useEffect(() => {
-    setImages(getGalleryImages());
+    // Assuming getGalleryImages is synchronous; if async, handle promise here
+    const fetchedImages = getGalleryImages();
+    setImages(fetchedImages);
     setLoadingImages(false);
   }, []);
 
-  const openLightbox = (image: GalleryImage) => {
+  // Memoize openLightbox to prevent unnecessary re-renders in event handlers
+  const openLightbox = useCallback((image: GalleryImage) => {
     setSelectedImage(image);
     document.body.style.overflow = 'hidden';
-  };
+  }, []);
 
-  const closeLightbox = () => {
+  // Memoize closeLightbox
+  const closeLightbox = useCallback(() => {
     setSelectedImage(null);
     document.body.style.overflow = 'auto';
-  };
+  }, []);
 
-  const navigateImage = (direction: 'prev' | 'next') => {
+  // Memoize navigateImage to optimize for keyboard and button events
+  const navigateImage = useCallback((direction: 'prev' | 'next') => {
     if (!selectedImage) return;
     
     const currentIndex = images.findIndex(img => img.id === selectedImage.id);
@@ -38,9 +45,9 @@ const GallerySection: React.FC = () => {
     }
     
     setSelectedImage(images[newIndex]);
-  };
+  }, [selectedImage, images]);
 
-  // Handle keyboard events for lightbox navigation
+  // Handle keyboard events for lightbox navigation (already efficient, but deps are stable)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!selectedImage) return;
@@ -56,7 +63,10 @@ const GallerySection: React.FC = () => {
     
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedImage, images]);
+  }, [selectedImage, navigateImage, closeLightbox]);
+
+  // Memoize the image list to avoid re-creating the array in render
+  const memoizedImages = useMemo(() => images, [images]);
 
   return (
     <section id="gallery" className="py-20 bg-gray-50 dark:bg-primary-900">
@@ -84,7 +94,11 @@ const GallerySection: React.FC = () => {
 
         {loadingImages ? (
           <div className="flex justify-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary-500"></div>
+            <motion.div 
+              animate={{ rotate: 360 }}
+              transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
+              className="rounded-full h-12 w-12 border-t-2 border-b-2 border-primary-500"
+            />
           </div>
         ) : (
           <motion.div 
@@ -92,31 +106,17 @@ const GallerySection: React.FC = () => {
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.3 }}
             viewport={{ once: true }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+            className="w-full" // Asegurar ancho completo para el Gallery
           >
-            {images.map((image) => (
-              <motion.div
-                key={image.id}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="rounded-lg overflow-hidden shadow-md cursor-pointer h-64 relative"
-                onClick={() => openLightbox(image)}
-              >
-                <img 
-                  src={image.url} 
-                  alt={image.title} 
-                  className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                  <h3 className="text-white font-semibold text-lg">{image.title}</h3>
-                  <p className="text-white/90 text-sm">{image.description}</p>
-                </div>
-              </motion.div>
-            ))}
+            {/* Integración del nuevo Gallery */}
+            <Gallery 
+              images={memoizedImages} 
+              onImageClick={openLightbox} 
+            />
           </motion.div>
         )}
 
-        {/* Lightbox */}
+        {/* Lightbox - Permanece igual */}
         <AnimatePresence>
           {selectedImage && (
             <motion.div 
@@ -154,7 +154,8 @@ const GallerySection: React.FC = () => {
 
                 <img 
                   src={selectedImage.url} 
-                  alt={selectedImage.title} 
+                  alt={selectedImage.title}
+                  loading="eager"
                   className="max-h-[80vh] max-w-full object-contain"
                 />
 
@@ -181,4 +182,4 @@ const GallerySection: React.FC = () => {
   );
 };
 
-export default GallerySection;
+export default React.memo(GallerySection);

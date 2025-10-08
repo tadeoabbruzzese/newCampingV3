@@ -3,6 +3,7 @@ import { ArrowDown } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import Button from '../ui/Button';
+import Banner from '/imgs/banner.jpg'
 
 const HeroSection: React.FC = () => {
   const { t } = useTranslation();
@@ -19,7 +20,8 @@ const HeroSection: React.FC = () => {
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <img
-          src="https://images.pexels.com/photos/6271639/pexels-photo-6271639.jpeg"
+          // src="https://images.pexels.com/photos/6271639/pexels-photo-6271639.jpeg"
+          src={Banner}
           alt="Fossa Lupara Campsite"
           className="w-full h-full object-cover"
         />

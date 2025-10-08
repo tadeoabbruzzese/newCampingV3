@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Lock } from 'lucide-react';
-import { useAuth } from '../contexts/AuthContext';
+import { useAuth } from '../contexts/AuthContext';  // Ajusta la ruta si es necesario
 import Button from '../components/ui/Button';
 
 const AdminLoginPage: React.FC = () => {
@@ -9,23 +9,37 @@ const AdminLoginPage: React.FC = () => {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const { login } = useAuth();
+  const { login, isAuthenticated } = useAuth();  // NUEVO: Agrega isAuthenticated para chequeo opcional
   const navigate = useNavigate();
+
+  // NUEVO: Si ya está autenticado (JWT válido), redirige inmediatamente
+  if (isAuthenticated) {
+    navigate('/admin');
+    return null;  // O un loader si quieres
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
     setIsLoading(true);
 
+    // NUEVO: Trim para evitar espacios
+    const trimmedUsername = username.trim();
+    const trimmedPassword = password.trim();
+
     try {
-      const success = await login(username, password);
+      const success = await login(trimmedUsername, trimmedPassword);
       if (success) {
+        console.log("Login exitoso con JWT - Redirigiendo a /admin");  // Debug temporal (remueve en prod)
         navigate('/admin');
       } else {
-        setError('Invalid username or password');
+        // NUEVO: Para manejar errores específicos del backend, podrías modificar authContext para retornar el mensaje
+        // Por ahora, usa genérico. Si quieres específico, ve la nota abajo.
+        setError('Credenziali non valide');  // Cambié a italiano para consistencia
       }
     } catch (error) {
-      setError('An error occurred during login');
+      console.error("Error en login:", error);  // Debug
+      setError('Si è verificato un errore durante l\'accesso');
     } finally {
       setIsLoading(false);
     }
@@ -41,7 +55,7 @@ const AdminLoginPage: React.FC = () => {
           Admin Login
         </h2>
         <p className="mt-2 text-center text-sm text-gray-600 dark:text-gray-400">
-          Sign in to access the admin dashboard
+          Accedi per accedere alla dashboard di amministrazione
         </p>
       </div>
 
@@ -56,7 +70,7 @@ const AdminLoginPage: React.FC = () => {
 
             <div>
               <label htmlFor="username" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                Username
+                Nome utente
               </label>
               <div className="mt-1">
                 <input
@@ -65,7 +79,7 @@ const AdminLoginPage: React.FC = () => {
                   type="text"
                   required
                   value={username}
-                  onChange={(e) => setUsername(e.target.value)}
+                  onChange={(e) => setUsername(e.target.value)}  // NUEVO: Podrías agregar trim aquí si quieres live
                   className="appearance-none block w-full px-3 py-2 border border-gray-300 dark:border-primary-700 rounded-md shadow-sm placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-primary-900 dark:text-white sm:text-sm"
                 />
               </div>
@@ -89,6 +103,7 @@ const AdminLoginPage: React.FC = () => {
             </div>
 
             <div>
+              {/* FIX: Cambié texto del botón a "Accedi" para que sea login, no registro */}
               <Button
                 type="submit"
                 variant="primary"
@@ -96,18 +111,10 @@ const AdminLoginPage: React.FC = () => {
                 isLoading={isLoading}
                 className="w-full"
               >
-                Sign in
+                Accedi
               </Button>
             </div>
           </form>
-          
-          <div className="mt-6">
-            <div className="text-center text-sm text-gray-500 dark:text-gray-400">
-              <p>For testing, use:</p>
-              <p className="mt-1">Username: <span className="font-semibold">admin</span></p>
-              <p>Password: <span className="font-semibold">forestcamp2025</span></p>
-            </div>
-          </div>
         </div>
       </div>
     </div>

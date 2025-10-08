@@ -30,7 +30,7 @@ const Footer: React.FC = () => {
               </div>
               <div className="flex items-center">
                 <Phone size={20} className="mr-3 flex-shrink-0" />
-                <p>(555) 123-4567</p>
+                <p>+39 0185/1873287</p>
               </div>
               <div className="flex items-center">
                 <Mail size={20} className="mr-3 flex-shrink-0" />
@@ -104,10 +104,10 @@ const Footer: React.FC = () => {
               {t('followUs')}
             </h4>
             <div className="flex space-x-4 mb-6">
-              <a href="https://www.facebook.com/groups/121984774778/" className="hover:text-accent-300 transition-colors">
+              <a href="https://www.facebook.com/groups/121984774778/" target='blank' className="hover:text-accent-300 transition-colors">
                 <Facebook size={24} />
               </a>
-              <a href="https://www.instagram.com/campingfossa/" className="hover:text-accent-300 transition-colors">
+              <a href="https://www.instagram.com/campingfossa/" target='blank' className="hover:text-accent-300 transition-colors">
                 <Instagram size={24} />
               </a>
               

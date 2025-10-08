@@ -72,7 +72,7 @@ const resources = {
       saturday: "Sabato: 10:00 - 16:00",
       sunday: "Domenica: Chiuso",
       checkInOut: "Check-in/Check-out",
-      checkIn: "Check-in: 15:00 - 20:00",
+      checkIn: "Check-in: 14:30PM - 22:00PM",
       checkOut: "Check-out: 11:00",
       checkInNote: "Check-in anticipato e check-out tardivo disponibili su richiesta",
       
@@ -211,7 +211,47 @@ const resources = {
         }
       },
 
-
+      // About Us Section
+    aboutUs: {
+      title: "Chi Siamo",
+      ourStory: "La Nostra Storia",
+      description: "Fossa Lupara Campsite è nato dal sogno di creare un rifugio naturale dove le famiglie e gli avventurieri possano riconnettersi con la natura. Fondato nel 1985, il nostro campeggio è stato gestito con passione per oltre 35 anni, offrendo un'esperienza autentica nel cuore della foresta. Crediamo che ogni ospite meriti momenti indimenticabili circondato dalla bellezza naturale e dalla tranquillità che solo la natura può offrire.",
+      location: {
+        title: "La Nostra Posizione",
+        address: "Situato nel cuore delle montagne, a soli 45 minuti dalla città",
+        directions: "Facilmente raggiungibile tramite l'autostrada A1, uscita Forest Valley"
+      },
+      philosophy: {
+        title: "La Nostra Filosofia",
+        description: "Rispettiamo e proteggiamo l'ambiente naturale che ci circonda, promuovendo un turismo sostenibile e responsabile. La nostra missione è offrire un'esperienza autentica che nutra l'anima e crei ricordi duraturi."
+      },
+      services: {
+        title: "I Nostri Servizi",
+        wifi: "Wi-Fi Gratuito",
+        parking: "Parcheggio",
+        restaurant: "Ristorante",
+        activities: "Attività"
+      },
+      callToAction: {
+        title: "Vieni e Scopri la Magia della Natura!",
+        subtitle: "Ti aspettiamo per vivere insieme un'esperienza indimenticabile",
+        button: "Prenota Ora"
+      },
+      highlights: {
+        nature: {
+          title: "Natura Incontaminata",
+          description: "Circondati da boschi secolari e paesaggi mozzafiato"
+        },
+        family: {
+          title: "Per Tutta la Famiglia",
+          description: "Attività e servizi pensati per grandi e piccini"
+        },
+        experience: {
+          title: "Esperienza Autentica",
+          description: "Vivi la vera essenza del campeggio immerso nella natura"
+        }
+      }
+    },
       // eventos de turista
 
       touristEventsTitle: "Eventi e Festival Turistici",
@@ -470,7 +510,7 @@ const resources = {
       saturday: "Saturday: 10AM - 4PM",
       sunday: "Sunday: Closed",
       checkInOut: "Check-in/Check-out",
-      checkIn: "Check-in: 3PM - 8PM",
+      checkIn: "Check-in: 14:30PM - 22:00PM",
       checkOut: "Check-out: 11AM",
       checkInNote: "Early check-in and late check-out available upon request",
       
@@ -710,7 +750,7 @@ const resources = {
       saturday: "Samstag: 10:00 - 16:00",
       sunday: "Sonntag: Geschlossen",
       checkInOut: "Check-in/Check-out",
-      checkIn: "Check-in: 15:00 - 20:00",
+      checkIn: "Check-in: 14:30PM - 22:00PM",
       checkOut: "Check-out: 11:00",
       checkInNote: "Früher Check-in und später Check-out auf Anfrage verfügbar",
       
